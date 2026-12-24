@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Budget_Min_Not_Exceed_Max</fullName>
+    <active>true</active>
+    <description>Ensures minimum budget does not exceed maximum budget.</description>
+    <errorConditionFormula>NOT(ISBLANK(Budget_Min__c)) &amp;&amp; NOT(ISBLANK(Budget_Max__c)) &amp;&amp; Budget_Min__c &gt; Budget_Max__c</errorConditionFormula>
+    <errorDisplayField>Budget_Min__c</errorDisplayField>
+    <errorMessage>Minimum budget cannot exceed maximum budget.</errorMessage>
+</ValidationRule>

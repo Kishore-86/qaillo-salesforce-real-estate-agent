@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cancellation_Reason_Required</fullName>
+    <active>true</active>
+    <description>Requires a cancellation reason when Visit Status is set to Cancelled.</description>
+    <errorConditionFormula>ISPICKVAL(Visit_Status__c, "Cancelled") &amp;&amp; ISBLANK(Cancellation_Reason__c)</errorConditionFormula>
+    <errorDisplayField>Cancellation_Reason__c</errorDisplayField>
+    <errorMessage>Please provide a Cancellation Reason when cancelling a visit.</errorMessage>
+</ValidationRule>

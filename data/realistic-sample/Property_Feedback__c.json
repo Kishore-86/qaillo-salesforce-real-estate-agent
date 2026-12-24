@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "attributes": { "type": "Property_Feedback__c", "referenceId": "FEEDBACK001" },
+      "Buyer_Profile__c": "@BUYER003",
+      "Property__c": "@PROP002",
+      "Property_Visit__c": "@VISIT003",
+      "Rating__c": 4,
+      "Comments__c": "Good location and reasonable pricing. The apartment layout is practical.",
+      "Interest_Level__c": "High",
+      "Next_Action__c": "Share floor plan and financing options"
+    },
+    {
+      "attributes": { "type": "Property_Feedback__c", "referenceId": "FEEDBACK002" },
+      "Buyer_Profile__c": "@BUYER001",
+      "Property__c": "@PROP001",
+      "Property_Visit__c": "@VISIT001",
+      "Rating__c": 5,
+      "Comments__c": "Excellent property with good amenities and convenient access to OMR.",
+      "Interest_Level__c": "High",
+      "Next_Action__c": "Prepare price sheet and booking checklist"
+    },
+    {
+      "attributes": { "type": "Property_Feedback__c", "referenceId": "FEEDBACK003" },
+      "Buyer_Profile__c": "@BUYER002",
+      "Property__c": "@PROP005",
+      "Property_Visit__c": "@VISIT002",
+      "Rating__c": 3,
+      "Comments__c": "Good building and location, but the price is slightly above my preference.",
+      "Interest_Level__c": "Medium",
+      "Next_Action__c": "Discuss negotiation options or comparable 3BHKs"
+    },
+    {
+      "attributes": { "type": "Property_Feedback__c", "referenceId": "FEEDBACK004" },
+      "Buyer_Profile__c": "@BUYER004",
+      "Property__c": "@PROP003",
+      "Property_Visit__c": "@VISIT004",
+      "Rating__c": 4,
+      "Comments__c": "Spacious villa with a good residential environment. Interested in further discussion.",
+      "Interest_Level__c": "High",
+      "Next_Action__c": "Schedule second family walkthrough"
+    }
+  ]
+}

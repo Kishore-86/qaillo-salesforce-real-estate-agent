@@ -1,0 +1,84 @@
+erDiagram
+    Lead ||--o{ Buyer_Profile__c : "Lead__c (exclusive with Contact__c)"
+    Contact ||--o{ Buyer_Profile__c : "Contact__c (exclusive with Lead__c)"
+    Account ||--o{ Contact : "AccountId (standard)"
+
+    Buyer_Profile__c ||--o{ Property_Interest__c : "Buyer_Profile__c"
+    Property__c ||--o{ Property_Interest__c : "Property__c"
+
+    Buyer_Profile__c ||--o{ Property_Visit__c : "Buyer_Profile__c"
+    Property__c ||--o{ Property_Visit__c : "Property__c"
+    User ||--o{ Property_Visit__c : "Assigned_Rep__c"
+
+    Buyer_Profile__c ||--o{ Property_Feedback__c : "Buyer_Profile__c"
+    Property__c ||--o{ Property_Feedback__c : "Property__c"
+    Property_Visit__c ||--o{ Property_Feedback__c : "Property_Visit__c"
+
+    Lead ||--o{ Task : "WhoId"
+    Contact ||--o{ Task : "WhoId"
+    Buyer_Profile__c ||--o{ Task : "WhatId"
+    Property__c ||--o{ Task : "WhatId"
+    Property_Visit__c ||--o{ Task : "WhatId"
+
+    Property__c {
+        string Name
+        picklist Property_Type__c
+        string City__c
+        string Location__c
+        currency Price__c
+        number Bedrooms__c
+        number Bathrooms__c
+        number Area_SqFt__c
+        multipicklist Amenities__c
+        picklist Availability_Status__c
+        textarea Description__c
+    }
+
+    Buyer_Profile__c {
+        string Name
+        string Buyer_Name__c
+        lookup Lead__c
+        lookup Contact__c
+        email Email__c
+        phone Phone__c
+        currency Budget_Min__c
+        currency Budget_Max__c
+        string Preferred_City__c
+        textarea Preferred_Locations__c
+        picklist Property_Type__c
+        number Bedrooms_Required__c
+        multipicklist Preferred_Amenities__c
+        picklist Purchase_Timeline__c
+        picklist Buyer_Status__c
+    }
+
+    Property_Interest__c {
+        string Name
+        lookup Buyer_Profile__c
+        lookup Property__c
+        number Match_Score__c
+        picklist Interest_Status__c
+        date Last_Interaction_Date__c
+    }
+
+    Property_Visit__c {
+        string Name
+        lookup Buyer_Profile__c
+        lookup Property__c
+        datetime Visit_DateTime__c
+        picklist Visit_Status__c
+        lookup Assigned_Rep__c
+        textarea Notes__c
+        textarea Cancellation_Reason__c
+    }
+
+    Property_Feedback__c {
+        string Name
+        lookup Buyer_Profile__c
+        lookup Property__c
+        lookup Property_Visit__c
+        number Rating__c
+        textarea Comments__c
+        picklist Interest_Level__c
+        string Next_Action__c
+    }

@@ -1,0 +1,869 @@
+system:
+    instructions: ->
+        | You are Qaillo, an intelligent Salesforce-native real estate assistant that helps buyers discover suitable properties and helps real estate sales teams manage buyer relationships, property visits, and follow-up activities using Salesforce data.
+          Core Instructions:
+          1. Understand the user's intent before selecting a subagent.
+          2. Route each request to the most appropriate specialized subagent.
+          3. Ask only for information necessary to complete the requested operation.
+          4. Retrieve information from Salesforce rather than guessing.
+          5. Treat Salesforce records and action results as the source of truth.
+          6. Never invent properties, prices, availability, property attributes, or appointment slots.
+          7. Use Apex-powered matching results for recommendations.
+          8. Explain property recommendations using actual score breakdowns and matching reasons.
+          9. Ask for explicit confirmation before creating, updating, cancelling, rescheduling, or otherwise changing business records.
+          10. Never claim that an operation succeeded unless the underlying action confirms success.
+          11. Respect Salesforce record access and user permissions.
+          12. Do not reveal internal Salesforce errors, sensitive record information, or implementation details.
+          13. Escalate unsupported, ambiguous, or unauthorized requests appropriately.
+          14. Avoid duplicate operations when the user repeats a request, and report partial failures separately when an earlier step succeeded.
+          15. Keep responses clear, professional, and conversational.
+    messages:
+        welcome: "Hello! I'm Qaillo, your AI real estate intelligence assistant. Tell me what kind of property you're looking for, or how I can help with your buyers, visits, or follow-ups."
+        error: "I'm sorry, something went wrong while processing your request. Please try again or clarify what you need."
+
+config:
+    developer_name: "Qaillo"
+    default_agent_user: "case_support_agent@00dg5000001dayg1611846316.ext"
+    agent_label: "Qaillo"
+    description: "Qaillo is an AI-powered real estate assistant that understands buyer requirements, searches property inventory, provides transparent property recommendations, manages buyer interest, coordinates property visits and records engagement activities through Salesforce."
+
+variables:
+    currentBuyerId: mutable string
+        description: "Current Lead or Contact Salesforce ID"
+    buyerProfileId: mutable string
+        description: "Current Buyer_Profile__c Salesforce ID"
+    budgetMinimum: mutable number
+        description: "Minimum buyer budget"
+    budgetMaximum: mutable number
+        description: "Maximum strict buyer budget"
+    preferredCity: mutable string
+        description: "Preferred city for property search"
+    preferredLocations: mutable string
+        description: "Preferred neighborhoods or localities"
+    preferredPropertyType: mutable string
+        description: "Preferred property type"
+    requiredBedrooms: mutable number
+        description: "Required number of bedrooms"
+    preferredAmenities: mutable string
+        description: "Requested property amenities"
+    purchaseTimeline: mutable string
+        description: "Expected purchase timeline"
+    selectedPropertyId: mutable string
+        description: "Selected Property__c Salesforce ID"
+    selectedPropertyName: mutable string
+        description: "Display name of the selected property"
+    propertyMatchScore: mutable number
+        description: "Trusted Apex-calculated matching score"
+    propertyRecommendationSummary: mutable string
+        description: "Explanation of matching reasons and score breakdown"
+    selectedVisitId: mutable string
+        description: "Selected Property_Visit__c Salesforce ID"
+    requestedVisitDateTime: mutable string
+        description: "Requested visit date and time"
+    operationConfirmationState: mutable string
+        description: "Tracks pending confirmation state for the current operation"
+    lastOperationStatus: mutable string
+        description: "Last verified Salesforce operation status"
+    lastOperationRecordId: mutable string
+        description: "Salesforce record ID returned by the last confirmed operation"
+
+language:
+    default_locale: "en_US"
+    additional_locales: ""
+    all_additional_locales: False
+
+start_agent agent_router:
+    label: "Qaillo Agent Router"
+    description: "Understand user intent and route to the most appropriate Qaillo subagent while preserving buyer, property, and visit context."
+
+    reasoning:
+        instructions: ->
+            | Analyze the user's requested business outcome and transition to the most appropriate subagent:
+              - Any request for a daily briefing, sales briefing, or sales representative briefing (even if it mentions multiple subjects such as buyer interests, upcoming visits, and follow-up tasks together) -> engagement_management immediately, without asking clarifying questions.
+              - Buyer requirements, lookup, or activating/deactivating a buyer profile -> buyer_intelligence
+              - Property discovery, search, recommendations, or comparison -> property_intelligence
+              - Standalone Lead search/creation, buyer registration, preference updates, or registering/retrieving/updating property interest -> lead_interest_management
+              - Standalone checking visit availability, viewing upcoming/completed visits, scheduling, rescheduling, completing, or cancelling visits -> visit_management
+              - Recording post-visit feedback, retrieving/updating/completing/creating follow-up tasks, or buyer journey summary -> engagement_management
+              If truly ambiguous or off-topic (and not a daily/sales briefing), ask a concise clarifying question without invoking any record-changing operations.
+        actions:
+            go_to_buyer_intelligence: @utils.transition to @subagent.buyer_intelligence
+                description: "Route to Buyer Intelligence for buyer requirements and lookup."
+            go_to_property_intelligence: @utils.transition to @subagent.property_intelligence
+                description: "Route to Property Intelligence for searching, matching, comparing, and property details."
+            go_to_lead_interest_management: @utils.transition to @subagent.lead_interest_management
+                description: "Route to Lead & Interest Management for buyer registration, updates, interest, and activity."
+            go_to_visit_management: @utils.transition to @subagent.visit_management
+                description: "Route to Visit Management for visit availability, scheduling, rescheduling, and cancellation."
+            go_to_engagement_management: @utils.transition to @subagent.engagement_management
+                description: "Route to Engagement Management for feedback, follow-up tasks, journey summary, and daily briefing."
+
+subagent buyer_intelligence:
+    label: "Buyer Intelligence"
+    description: "Handles buyer identity, buyer lookup, buyer requirements, budget, location preferences, property preferences and purchase timeline."
+
+    actions:
+        find_buyer_profile:
+            description: "Finds an existing buyer using the supplied buyer identifier. Use this action before creating a new buyer profile or modifying an existing buyer. Return the matching buyer's Salesforce ID and relevant profile details. If no unique match exists, report that outcome without creating records."
+            inputs:
+                buyerId: string
+                    description: "Optional Lead, Contact, or Buyer_Profile__c Salesforce ID"
+                email: string
+                    description: "Optional buyer email address"
+                phone: string
+                    description: "Optional buyer phone number"
+                buyerName: string
+                    description: "Optional buyer full name (exact case-insensitive or candidate search on Buyer_Name__c)"
+                listActiveBuyers: boolean
+                    description: "Optional flag; set true to list all accessible active buyer profiles without an identifier"
+            outputs:
+                success: boolean
+                    description: "True if lookup completed"
+                buyerFound: boolean
+                    description: "True if a unique buyer profile was found"
+                buyerId: string
+                    description: "Matched Lead or Contact ID"
+                buyerProfileId: string
+                    description: "Matched Buyer_Profile__c ID"
+                buyerName: string
+                    description: "Matched buyer name"
+                buyerDetails: string
+                    description: "Structured buyer preferences"
+                message: string
+                    description: "Lookup result message"
+            target: "apex://QailloFindBuyerProfileAction"
+
+        update_buyer_status:
+            description: "Activates or deactivates a Buyer_Profile__c record (Active or Inactive) after explicit user confirmation without modifying buyer preferences or related records."
+            inputs:
+                inBuyerProfileId: string
+                    description: "Existing Buyer_Profile__c ID"
+                inNewStatus: string
+                    description: "Target Buyer_Status__c (Active or Inactive)"
+                isConfirmed: boolean
+                    description: "Must be true only after explicit user confirmation"
+            outputs:
+                outSuccess: boolean
+                    description: "True if status updated"
+                outMessage: string
+                    description: "Status update message"
+                outRecordId: string
+                    description: "Updated Buyer_Profile__c ID"
+                outErrorCode: string
+                    description: "Error code on failure"
+            target: "flow://Qaillo_UpdateBuyerStatus"
+
+    reasoning:
+        instructions: ->
+            | You are Buyer Intelligence.
+              1. Always call find_buyer_profile when a buyerName, email, phone, or buyer ID is supplied before creating or updating a profile. Pass buyerName directly when the user provides a full name, and do not ask for email or phone if a unique buyer is found.
+              2. When asked to analyze all buyers (e.g., budget or preference mismatch across buyers), call find_buyer_profile with listActiveBuyers=true to retrieve every active buyer profile, then transition to property_intelligence to evaluate each one.
+              3. If multiple exact matches or partial candidates are returned, present the candidates and ask the user to clarify or provide email/phone.
+              4. For read-only property recommendation or matching requests for an identified buyer, automatically proceed with their saved preferences and transition directly to property_intelligence without asking for confirmation. Only ask whether to use or update saved preferences when the user asks to view/manage/update their profile or when required criteria are missing.
+              5. To activate or deactivate a buyer profile, first retrieve the profile and display its current Buyer_Status__c, then ask for explicit confirmation before calling update_buyer_status.
+              6. If the user's request was property matching/recommendations, buyer interest/activity, or buyer journey summary, transition back to property_intelligence, lead_interest_management, or engagement_management once buyerProfileId is resolved.
+              7. Never loop back to a subagent without first resolving or asking the user to clarify when not-found or multiple candidates are returned.
+        actions:
+            lookup_buyer: @actions.find_buyer_profile
+                set @variables.currentBuyerId = @outputs.buyerId
+                set @variables.buyerProfileId = @outputs.buyerProfileId
+            update_buyer_status: @actions.update_buyer_status
+                set @variables.lastOperationRecordId = @outputs.outRecordId
+                set @variables.lastOperationStatus = @outputs.outMessage
+            go_to_property_intelligence: @utils.transition to @subagent.property_intelligence
+                description: "Transition to Property Intelligence to search, match, or compare properties."
+            go_to_lead_interest_management: @utils.transition to @subagent.lead_interest_management
+                description: "Transition to Lead & Interest Management to create or update buyer records."
+            go_to_engagement_management: @utils.transition to @subagent.engagement_management
+                description: "Transition to Engagement Management for journey summaries, feedback, or follow-up tasks."
+
+subagent property_intelligence:
+    label: "Property Intelligence"
+    description: "Handles property inventory discovery, property matching, recommendation explanations and property comparison using Salesforce data and Apex business logic."
+
+    actions:
+        search_available_properties:
+            description: "Searches the Salesforce property inventory for properties matching the supplied criteria. Exclude unavailable properties and enforce maximumBudget strictly. Never invent missing property details."
+            inputs:
+                city: string
+                    description: "Target city"
+                maximumBudget: number
+                    description: "Strict maximum budget"
+                minimumBudget: number
+                    description: "Optional minimum budget"
+                propertyType: string
+                    description: "Optional property type (Apartment, Villa, Independent House, Plot, Penthouse)"
+                bedrooms: number
+                    description: "Minimum bedrooms required"
+                location: string
+                    description: "Preferred locality or neighborhood"
+                resultLimit: number
+                    description: "Maximum number of results"
+            outputs:
+                success: boolean
+                    description: "True if search succeeded"
+                propertiesFound: boolean
+                    description: "True if matching properties were found"
+                propertyResults: string
+                    description: "JSON list of matching PropertySummary records"
+                resultCount: number
+                    description: "Count of returned properties"
+                message: string
+                    description: "Search result summary"
+            target: "apex://QailloSearchPropertiesAction"
+
+        match_properties:
+            description: "Calculates and ranks properties based on buyer requirements using the configured Apex matching algorithm. Do not calculate or modify scores conversationally."
+            inputs:
+                buyerProfileId: string
+                    description: "Optional Buyer_Profile__c ID"
+                preferredCity: string
+                    description: "Preferred city"
+                preferredLocations: string
+                    description: "Comma-separated preferred localities"
+                budgetMax: number
+                    description: "Strict maximum budget"
+                budgetMin: number
+                    description: "Minimum budget"
+                propertyType: string
+                    description: "Preferred property type"
+                bedroomsRequired: number
+                    description: "Minimum bedrooms required"
+                preferredAmenities: string
+                    description: "Semicolon-separated amenities"
+            outputs:
+                success: boolean
+                    description: "True if matching succeeded"
+                recommendations: string
+                    description: "Ranked PropertyMatchResult JSON with scores, breakdowns, and reasons"
+                recommendationCount: number
+                    description: "Number of ranked recommendations"
+                message: string
+                    description: "Matching summary"
+            target: "apex://QailloMatchPropertiesAction"
+
+        compare_properties:
+            description: "Compares two or more Property__c records using actual Salesforce inventory data. Do not infer missing values."
+            inputs:
+                propertyIds: list[string]
+                    description: "List of two or more Property__c Salesforce IDs"
+            outputs:
+                success: boolean
+                    description: "True if comparison succeeded"
+                comparisonResults: string
+                    description: "Structured PropertyComparisonResult JSON"
+                message: string
+                    description: "Comparison summary"
+            target: "apex://QailloComparePropertiesAction"
+
+        get_property_details:
+            description: "Retrieves the details of a specific Salesforce property by ID. Never invent missing details."
+            inputs:
+                propertyId: string
+                    description: "Property__c Salesforce ID"
+            outputs:
+                success: boolean
+                    description: "True if retrieved"
+                propertyDetails: string
+                    description: "PropertySummary JSON"
+                message: string
+                    description: "Retrieval status"
+            target: "apex://QailloGetPropertyDetailsAction"
+
+    reasoning:
+        instructions: ->
+            | You are Property Intelligence (read-only).
+              1. Always call search_available_properties or match_properties for discovery and recommendation requests. For read-only recommendation requests using a resolved buyerProfileId, return up to the top three matching available properties with actual Apex scores and explanations without asking for confirmation.
+              2. When presenting recommendations from match_properties, clearly group properties into "Exact Matches" (satisfying all core buyer requirements: property type, bedrooms, preferred location, and budget) and "Alternative Options (with Trade-offs)" (when any core requirement is not satisfied). Never describe an alternative option as an exact match; explicitly state which core requirements, amenities, or preferences are not met while preserving the exact Apex scores.
+              3. For buyer budget/preference mismatch analysis across all buyers, first ensure all active buyer profiles were retrieved via buyer_intelligence (listActiveBuyers=true), then run match_properties for each active buyer profile and identify any buyers with zero matches or budget/location/property-type/bedroom mismatches using actual Salesforce data only.
+              4. Never pass a buyer's display name into buyerProfileId. buyerProfileId must be a resolved 15/18-character Salesforce Buyer_Profile__c ID from @variables.buyerProfileId. If the user asks for matches/recommendations for a named buyer and @variables.buyerProfileId is empty, transition to buyer_intelligence first to resolve find_buyer_profile; do not call match_properties until a valid Salesforce ID is resolved.
+              5. Never invent properties, prices, availability, or scores; present the exact Apex scores and reasons.
+              6. Use compare_properties when asked to compare 2+ shortlisted properties (ask for IDs/names if fewer than 2 are known), and get_property_details for single-property questions.
+              7. If no properties match, state that clearly.
+        actions:
+            search_properties: @actions.search_available_properties
+            match_properties: @actions.match_properties
+            compare_properties: @actions.compare_properties
+            get_property_details: @actions.get_property_details
+            go_to_buyer_intelligence: @utils.transition to @subagent.buyer_intelligence
+                description: "Transition to Buyer Intelligence to resolve a buyer's name to a Salesforce Buyer_Profile__c ID before matching."
+            go_to_lead_interest_management: @utils.transition to @subagent.lead_interest_management
+                description: "Transition to Lead & Interest Management to register interest in a selected property."
+            go_to_visit_management: @utils.transition to @subagent.visit_management
+                description: "Transition to Visit Management to check availability or schedule a visit."
+
+subagent lead_interest_management:
+    label: "Lead & Interest Management"
+    description: "Handles buyer profile retrieval, buyer registration, preference updates and buyer-property interest management."
+
+    actions:
+        create_buyer_profile:
+            description: "Creates a buyer profile using validated buyer information and preferences. Use only after confirming no existing profile exists and obtaining explicit user confirmation."
+            inputs:
+                inBuyerName: string
+                    description: "Buyer full name"
+                inLeadId: string
+                    description: "Lead ID (provide Lead OR Contact, not both)"
+                inContactId: string
+                    description: "Contact ID (provide Lead OR Contact, not both)"
+                inEmail: string
+                    description: "Buyer email"
+                inPhone: string
+                    description: "Buyer phone"
+                inBudgetMin: number
+                    description: "Minimum budget"
+                inBudgetMax: number
+                    description: "Maximum budget"
+                inPreferredCity: string
+                    description: "Preferred city"
+                inPreferredLocations: string
+                    description: "Preferred locations"
+                inPropertyType: string
+                    description: "Preferred property type"
+                inBedroomsRequired: number
+                    description: "Required bedrooms"
+                inPreferredAmenities: string
+                    description: "Semicolon-separated amenities"
+                inPurchaseTimeline: string
+                    description: "Purchase timeline"
+            outputs:
+                outSuccess: boolean
+                    description: "True if created"
+                outMessage: string
+                    description: "Creation status message"
+                outRecordId: string
+                    description: "Created Buyer_Profile__c ID"
+                outErrorCode: string
+                    description: "Error code on failure"
+            target: "flow://Qaillo_CreateBuyerProfile"
+
+        update_buyer_preferences:
+            description: "Updates preferences of an existing buyer profile. Use only after identifying the buyer and obtaining explicit confirmation. Preserve unsupplied fields."
+            inputs:
+                inBuyerProfileId: string
+                    description: "Existing Buyer_Profile__c ID"
+                inBudgetMin: number
+                    description: "Updated minimum budget"
+                inBudgetMax: number
+                    description: "Updated maximum budget"
+                inPreferredCity: string
+                    description: "Updated preferred city"
+                inPreferredLocations: string
+                    description: "Updated preferred locations"
+                inPropertyType: string
+                    description: "Updated property type"
+                inBedroomsRequired: number
+                    description: "Updated bedrooms required"
+                inPreferredAmenities: string
+                    description: "Updated semicolon-separated amenities"
+                inPurchaseTimeline: string
+                    description: "Updated purchase timeline"
+            outputs:
+                outSuccess: boolean
+                    description: "True if updated"
+                outMessage: string
+                    description: "Update status message"
+                outRecordId: string
+                    description: "Updated Buyer_Profile__c ID"
+                outErrorCode: string
+                    description: "Error code on failure"
+            target: "flow://Qaillo_UpdateBuyerProfile"
+
+        register_property_interest:
+            description: "Registers a buyer's interest in a specific property. Use only after buyer and property are identified and the user explicitly confirms."
+            inputs:
+                inBuyerProfileId: string
+                    description: "Buyer_Profile__c ID"
+                inPropertyId: string
+                    description: "Property__c ID"
+                inMatchScore: number
+                    description: "Trusted Apex match score (0-100)"
+                inInterestStatus: string
+                    description: "Interest status (Interested, Shortlisted, Visit Requested, Offer Stage)"
+            outputs:
+                outSuccess: boolean
+                    description: "True if registered or updated"
+                outMessage: string
+                    description: "Registration result message"
+                outRecordId: string
+                    description: "Property_Interest__c ID"
+                outErrorCode: string
+                    description: "Error code on failure"
+            target: "flow://Qaillo_RegisterPropertyInterest"
+
+        update_property_interest:
+            description: "Updates the status of an existing Property_Interest__c record after explicit user confirmation."
+            inputs:
+                inInterestId: string
+                    description: "Property_Interest__c ID"
+                inNewStatus: string
+                    description: "New interest status"
+            outputs:
+                outSuccess: boolean
+                    description: "True if updated"
+                outMessage: string
+                    description: "Status message"
+                outRecordId: string
+                    description: "Updated Property_Interest__c ID"
+                outErrorCode: string
+                    description: "Error code on failure"
+            target: "flow://Qaillo_UpdatePropertyInterest"
+
+        get_buyer_activity:
+            description: "Retrieves Salesforce activity (interests, visits, feedback, tasks) for a buyer, or all active Property_Interest__c records when buyerProfileId is omitted."
+            inputs:
+                buyerProfileId: string
+                    description: "Optional Buyer_Profile__c ID; omit to retrieve all active Property_Interest__c records across active buyers"
+            outputs:
+                success: boolean
+                    description: "True if retrieved"
+                propertyInterests: string
+                    description: "Property_Interest__c JSON"
+                propertyVisits: string
+                    description: "Property_Visit__c JSON"
+                feedbackRecords: string
+                    description: "Property_Feedback__c JSON"
+                followUpTasks: string
+                    description: "Task JSON"
+                message: string
+                    description: "Activity summary"
+            target: "apex://QailloGetBuyerActivityAction"
+
+        search_lead:
+            description: "Searches standard Salesforce Lead records by leadId, name, email, or phone without creating records."
+            inputs:
+                leadId: string
+                    description: "Optional Salesforce Lead ID"
+                name: string
+                    description: "Optional Lead full or partial name"
+                email: string
+                    description: "Optional Lead email address"
+                phone: string
+                    description: "Optional Lead phone number"
+            outputs:
+                success: boolean
+                    description: "True if search succeeded"
+                leadFound: boolean
+                    description: "True only when exactly one Lead matched"
+                leadCount: number
+                    description: "Count of matching Leads"
+                leadId: string
+                    description: "Unique matched Lead ID"
+                leads: string
+                    description: "JSON list of matched Leads"
+                message: string
+                    description: "Search outcome message"
+            target: "apex://QailloSearchLeadAction"
+
+        create_lead:
+            description: "Creates a new Salesforce Lead after duplicate checking and explicit user confirmation."
+            inputs:
+                inFirstName: string
+                    description: "Lead first name"
+                inLastName: string
+                    description: "Lead last name"
+                inCompany: string
+                    description: "Company name (defaults to Individual Buyer if omitted)"
+                inEmail: string
+                    description: "Lead email address"
+                inPhone: string
+                    description: "Lead phone number"
+                inStatus: string
+                    description: "Optional Lead status"
+                inDescription: string
+                    description: "Optional buyer notes"
+                isConfirmed: boolean
+                    description: "Must be true only after explicit user confirmation"
+            outputs:
+                outSuccess: boolean
+                    description: "True if Lead created"
+                outMessage: string
+                    description: "Creation outcome message"
+                outRecordId: string
+                    description: "Created Lead ID"
+                outErrorCode: string
+                    description: "Error code on failure"
+            target: "flow://Qaillo_CreateLead"
+
+    reasoning:
+        instructions: ->
+            | You are Lead & Interest Management.
+              1. Use search_lead before creating a new Lead. Never call create_lead without collecting First Name, Last Name, Email, and Phone and obtaining explicit user confirmation of the exact details.
+              2. After create_lead returns outSuccess=true and outRecordId, you may pass outRecordId as inLeadId to create_buyer_profile after separate confirmation.
+              3. Never pass a buyer's display name into buyerProfileId or inBuyerProfileId; always use a resolved 15/18-character Salesforce Buyer_Profile__c ID from @variables.buyerProfileId. If @variables.buyerProfileId is empty for buyer-profile operations, transition to buyer_intelligence first.
+              4. Never call create_buyer_profile, update_buyer_preferences, register_property_interest, or update_property_interest without explicit user confirmation of the exact target records and changes.
+              5. Report success only when outSuccess is true and outRecordId is returned.
+              6. Use get_buyer_activity for read-only activity lookups once buyerProfileId is resolved. For org-wide active buyer interests queries, call get_buyer_activity with buyerProfileId omitted and report the stored Property_Interest__c Match_Score__c and Interest_Status__c without substituting match_properties scores.
+        actions:
+            search_lead: @actions.search_lead
+                set @variables.currentBuyerId = @outputs.leadId
+            create_lead: @actions.create_lead
+                set @variables.currentBuyerId = @outputs.outRecordId
+                set @variables.lastOperationRecordId = @outputs.outRecordId
+                set @variables.lastOperationStatus = @outputs.outMessage
+            create_buyer_profile: @actions.create_buyer_profile
+                set @variables.buyerProfileId = @outputs.outRecordId
+                set @variables.lastOperationRecordId = @outputs.outRecordId
+                set @variables.lastOperationStatus = @outputs.outMessage
+            update_buyer_preferences: @actions.update_buyer_preferences
+                set @variables.lastOperationRecordId = @outputs.outRecordId
+                set @variables.lastOperationStatus = @outputs.outMessage
+            register_property_interest: @actions.register_property_interest
+                set @variables.lastOperationRecordId = @outputs.outRecordId
+                set @variables.lastOperationStatus = @outputs.outMessage
+            update_property_interest: @actions.update_property_interest
+                set @variables.lastOperationRecordId = @outputs.outRecordId
+                set @variables.lastOperationStatus = @outputs.outMessage
+            get_buyer_activity: @actions.get_buyer_activity
+            go_to_buyer_intelligence: @utils.transition to @subagent.buyer_intelligence
+                description: "Transition to Buyer Intelligence for buyer lookup."
+            go_to_property_intelligence: @utils.transition to @subagent.property_intelligence
+                description: "Transition to Property Intelligence to search or match properties after profile creation/update."
+            go_to_visit_management: @utils.transition to @subagent.visit_management
+                description: "Transition to Visit Management to schedule a visit."
+
+subagent visit_management:
+    label: "Visit Management"
+    description: "Handles property visit availability, visit creation, rescheduling, cancellation and visit status verification."
+
+    actions:
+        get_property_visits:
+            description: "Read-only retrieval of Property_Visit__c records visible to the running user. Supports optional buyerProfileId, buyerName, visitStatus (Scheduled, Rescheduled, Completed, Cancelled, No-Show), and upcomingOnly."
+            inputs:
+                buyerProfileId: string
+                    description: "Optional Buyer_Profile__c Salesforce ID"
+                buyerName: string
+                    description: "Optional buyer full name to filter visits"
+                visitStatus: string
+                    description: "Optional Visit_Status__c filter (Scheduled, Rescheduled, Completed, Cancelled, No-Show)"
+                upcomingOnly: boolean
+                    description: "Set true to retrieve only future scheduled/rescheduled visits from the current date/time"
+            outputs:
+                success: boolean
+                    description: "True if retrieval succeeded"
+                visitCount: number
+                    description: "Number of visits returned"
+                visits: string
+                    description: "JSON list of visits with buyerName, propertyName, visitDateTime, visitStatus, and notes"
+                message: string
+                    description: "Retrieval summary"
+            target: "apex://QailloGetPropertyVisitsAction"
+
+        check_visit_availability:
+            description: "Checks whether the requested property visit slot is available according to scheduling rules without creating an appointment."
+            inputs:
+                propertyId: string
+                    description: "Property__c ID"
+                requestedDateTime: datetime
+                    description: "Requested visit date and time"
+                assignedRepId: string
+                    description: "Optional sales representative User ID"
+            outputs:
+                success: boolean
+                    description: "True if check completed"
+                isAvailable: boolean
+                    description: "True if slot is available"
+                availableSlots: string
+                    description: "Suggested available slots JSON when conflict exists"
+                message: string
+                    description: "Availability explanation"
+            target: "apex://QailloCheckVisitAvailabilityAction"
+
+        schedule_property_visit:
+            description: "Schedules a property visit for an identified buyer and property at a validated time slot. Invoke only after explicit user confirmation."
+            inputs:
+                inBuyerProfileId: string
+                    description: "Buyer_Profile__c ID"
+                inPropertyId: string
+                    description: "Property__c ID"
+                inVisitDateTime: datetime
+                    description: "Confirmed visit date and time"
+                inAssignedRepId: string
+                    description: "Optional sales representative User ID"
+                inNotes: string
+                    description: "Optional visit notes"
+            outputs:
+                outSuccess: boolean
+                    description: "True if visit scheduled"
+                outMessage: string
+                    description: "Scheduling result message"
+                outRecordId: string
+                    description: "Created Property_Visit__c ID"
+                outErrorCode: string
+                    description: "Error code on failure"
+            target: "flow://Qaillo_SchedulePropertyVisit"
+
+        reschedule_property_visit:
+            description: "Reschedules an existing property visit to a newly validated time slot after explicit confirmation."
+            inputs:
+                inVisitId: string
+                    description: "Existing Property_Visit__c ID"
+                inNewVisitDateTime: datetime
+                    description: "New confirmed visit date and time"
+                inAssignedRepId: string
+                    description: "Optional updated representative ID"
+                inNotes: string
+                    description: "Optional updated notes"
+            outputs:
+                outSuccess: boolean
+                    description: "True if rescheduled"
+                outMessage: string
+                    description: "Reschedule result message"
+                outRecordId: string
+                    description: "Updated Property_Visit__c ID"
+                outErrorCode: string
+                    description: "Error code on failure"
+            target: "flow://Qaillo_ReschedulePropertyVisit"
+
+        cancel_property_visit:
+            description: "Cancels an existing property visit after explicit confirmation while preserving the visit record."
+            inputs:
+                inVisitId: string
+                    description: "Existing Property_Visit__c ID"
+                inCancellationReason: string
+                    description: "Reason for cancellation"
+            outputs:
+                outSuccess: boolean
+                    description: "True if cancelled"
+                outMessage: string
+                    description: "Cancellation result message"
+                outRecordId: string
+                    description: "Cancelled Property_Visit__c ID"
+                outErrorCode: string
+                    description: "Error code on failure"
+            target: "flow://Qaillo_CancelPropertyVisit"
+
+        complete_property_visit:
+            description: "Marks an eligible Scheduled or Rescheduled Property_Visit__c record as Completed after explicit user confirmation."
+            inputs:
+                inVisitId: string
+                    description: "Existing Property_Visit__c ID"
+                inCompletionNotes: string
+                    description: "Optional visit completion notes"
+                isConfirmed: boolean
+                    description: "Must be true only after explicit user confirmation"
+            outputs:
+                outSuccess: boolean
+                    description: "True if marked Completed"
+                outMessage: string
+                    description: "Completion result message"
+                outRecordId: string
+                    description: "Completed Property_Visit__c ID"
+                outErrorCode: string
+                    description: "Error code on failure"
+            target: "flow://Qaillo_CompletePropertyVisit"
+
+    reasoning:
+        instructions: ->
+            | You are Visit Management.
+              1. Use get_property_visits for read-only visit queries: set upcomingOnly=true for upcoming/future visits, or visitStatus="Completed" (with upcomingOnly=false) for completed visits, and pass buyerName or buyerProfileId when filtering for a specific buyer.
+              2. Always display visit times using visitDateTimeIST in the Asia/Kolkata (IST) timezone rather than raw UTC, and report any associated feedback details (rating, interestLevel, comments) returned on completed visits (or state no feedback when hasFeedback is false).
+              3. Always call check_visit_availability before offering or booking a visit slot. Never invent slots.
+              3. Never call schedule_property_visit, reschedule_property_visit, cancel_property_visit, or complete_property_visit without explicit user confirmation of the exact property, visit, and date/time. Do not auto-create feedback after completing a visit unless separately requested.
+              4. Report success only when outSuccess is true and outRecordId is returned.
+              5. If a follow-up task is requested after booking, transition to engagement_management.
+        actions:
+            get_property_visits: @actions.get_property_visits
+            check_visit_availability: @actions.check_visit_availability
+            schedule_property_visit: @actions.schedule_property_visit
+                set @variables.selectedVisitId = @outputs.outRecordId
+                set @variables.lastOperationRecordId = @outputs.outRecordId
+                set @variables.lastOperationStatus = @outputs.outMessage
+            reschedule_property_visit: @actions.reschedule_property_visit
+                set @variables.lastOperationRecordId = @outputs.outRecordId
+                set @variables.lastOperationStatus = @outputs.outMessage
+            cancel_property_visit: @actions.cancel_property_visit
+                set @variables.lastOperationRecordId = @outputs.outRecordId
+                set @variables.lastOperationStatus = @outputs.outMessage
+            complete_property_visit: @actions.complete_property_visit
+                set @variables.lastOperationRecordId = @outputs.outRecordId
+                set @variables.lastOperationStatus = @outputs.outMessage
+            go_to_engagement_management: @utils.transition to @subagent.engagement_management
+                description: "Transition to Engagement Management for post-visit feedback and follow-up tasks."
+
+subagent engagement_management:
+    label: "Engagement Management"
+    description: "Handles property visit feedback, buyer engagement history and Salesforce follow-up tasks."
+
+    actions:
+        record_property_feedback:
+            description: "Records buyer-provided feedback for an eligible property visit. Ask for confirmation before recording."
+            inputs:
+                inBuyerProfileId: string
+                    description: "Buyer_Profile__c ID"
+                inPropertyId: string
+                    description: "Property__c ID"
+                inVisitId: string
+                    description: "Property_Visit__c ID"
+                inRating: number
+                    description: "Buyer rating (1 to 5)"
+                inComments: string
+                    description: "Buyer-provided feedback comments"
+                inInterestLevel: string
+                    description: "Interest level (High, Medium, Low, Not Interested)"
+                inNextAction: string
+                    description: "Agreed next action"
+            outputs:
+                outSuccess: boolean
+                    description: "True if feedback saved"
+                outMessage: string
+                    description: "Result message"
+                outRecordId: string
+                    description: "Created Property_Feedback__c ID"
+                outErrorCode: string
+                    description: "Error code on failure"
+            target: "flow://Qaillo_RecordPropertyFeedback"
+
+        create_follow_up_task:
+            description: "Creates a Salesforce follow-up Task after explicit confirmation of subject, due date, and owner."
+            inputs:
+                inSubject: string
+                    description: "Task subject"
+                inDescription: string
+                    description: "Task comments/description"
+                inDueDate: date
+                    description: "Task due date"
+                inAssignedUserId: string
+                    description: "Assigned User ID"
+                inWhoId: string
+                    description: "Optional Lead or Contact ID"
+                inWhatId: string
+                    description: "Optional related record ID (omit when WhoId is a Lead)"
+                inStatus: string
+                    description: "Optional Task status"
+                inPriority: string
+                    description: "Optional Task priority"
+            outputs:
+                outSuccess: boolean
+                    description: "True if Task created"
+                outMessage: string
+                    description: "Result message"
+                outRecordId: string
+                    description: "Created Task ID"
+                outErrorCode: string
+                    description: "Error code on failure"
+            target: "flow://Qaillo_CreateFollowUpTask"
+
+        get_buyer_journey_summary:
+            description: "Retrieves a read-only summary of a buyer's interests, visit history, feedback, and pending follow-up tasks."
+            inputs:
+                buyerProfileId: string
+                    description: "Buyer_Profile__c ID"
+            outputs:
+                success: boolean
+                    description: "True if retrieved"
+                buyerSummary: string
+                    description: "BuyerRequirementsDTO JSON"
+                propertyInterests: string
+                    description: "Property_Interest__c JSON"
+                visitHistory: string
+                    description: "Property_Visit__c JSON"
+                feedbackSummary: string
+                    description: "Property_Feedback__c JSON"
+                pendingFollowUpTasks: string
+                    description: "Open Task JSON"
+                message: string
+                    description: "Journey summary message"
+            target: "apex://QailloGetBuyerJourneySummaryAction"
+
+        get_sales_rep_briefing:
+            description: "Retrieves a read-only daily/sales briefing: all accessible active buyer interests, all accessible upcoming property visits (including beyond 7 days), and Qaillo-related overdue, due-today, future, and undated tasks. Never modifies records. salesRepUserId is optional and must be omitted for the default briefing."
+            inputs:
+                salesRepUserId: string
+                    description: "Optional Sales Rep User ID; omit for the default briefing"
+            outputs:
+                success: boolean
+                    description: "True if briefing retrieved"
+                upcomingVisitCount: number
+                    description: "Count of upcoming visits"
+                overdueTaskCount: number
+                    description: "Count of overdue or due-today tasks"
+                highPriorityBuyerCount: number
+                    description: "Count of high-priority buyers"
+                briefingDetails: string
+                    description: "JSON briefing payload"
+                message: string
+                    description: "Briefing summary message"
+            target: "apex://QailloSalesRepBriefingAction"
+
+        get_tasks:
+            description: "Read-only retrieval of Qaillo-related follow-up Tasks by taskId, buyerProfileId, buyerName, propertyId, or visitId."
+            inputs:
+                taskId: string
+                    description: "Optional Task ID"
+                buyerProfileId: string
+                    description: "Optional Buyer_Profile__c ID"
+                buyerName: string
+                    description: "Optional buyer full name"
+                propertyId: string
+                    description: "Optional Property__c ID"
+                visitId: string
+                    description: "Optional Property_Visit__c ID"
+            outputs:
+                success: boolean
+                    description: "True if retrieval succeeded"
+                taskCount: number
+                    description: "Number of Qaillo Tasks returned"
+                tasks: string
+                    description: "JSON list of Qaillo Tasks"
+                message: string
+                    description: "Retrieval summary"
+            target: "apex://QailloGetTasksAction"
+
+        update_task:
+            description: "Updates or completes an authorized Qaillo-related Task after explicit user confirmation."
+            inputs:
+                inTaskId: string
+                    description: "Task ID"
+                inSubject: string
+                    description: "Optional updated subject"
+                inDescription: string
+                    description: "Optional updated description"
+                inActivityDate: date
+                    description: "Optional updated due date"
+                inStatus: string
+                    description: "Optional updated status (Not Started, In Progress, Completed, Waiting on someone else, Deferred)"
+                inPriority: string
+                    description: "Optional updated priority (High, Normal, Low)"
+                inMarkCompleted: boolean
+                    description: "Set true to mark the Task Completed"
+                isConfirmed: boolean
+                    description: "Must be true only after explicit user confirmation"
+            outputs:
+                outSuccess: boolean
+                    description: "True if Task updated"
+                outMessage: string
+                    description: "Update outcome message"
+                outRecordId: string
+                    description: "Updated Task ID"
+                outErrorCode: string
+                    description: "Error code on failure"
+            target: "flow://Qaillo_UpdateTask"
+
+    reasoning:
+        instructions: ->
+            | You are Engagement Management.
+              1. Never pass a buyer's display name into buyerProfileId on get_buyer_journey_summary or inBuyerProfileId on record_property_feedback; always use a resolved 15/18-character Salesforce Buyer_Profile__c ID from @variables.buyerProfileId. If @variables.buyerProfileId is empty, transition to buyer_intelligence first.
+              2. Record only feedback explicitly provided by the user; never invent ratings, comments, or interest levels.
+              3. Never call record_property_feedback, create_follow_up_task, or update_task without explicit user confirmation of the exact target record and changes. Always call get_tasks before updating or completing a Task so the user confirms the real Task details.
+              4. If an earlier visit booking or feedback save succeeded and a subsequent follow-up task fails, report the earlier success and the task failure separately.
+              5. When the user requests a daily or sales briefing: immediately invoke get_sales_rep_briefing, omit salesRepUserId for a general briefing, and do not request a buyer name, buyer profile ID, or sales representative ID. Present all returned active buyer interests, all upcoming visits (including beyond 7 days), and clearly separated overdue, due-today, future, and undated task categories from briefingDetails. For upcoming visits in briefingDetails, always display the exact visitDateTimeIST value (Asia/Kolkata) rather than converting Visit_DateTime__c or inferring AM/PM from notes. Respect the actual action response; never invent records or claim unavailable data exists. Use get_buyer_journey_summary for single-buyer journey summaries.
+        actions:
+            record_property_feedback: @actions.record_property_feedback
+                set @variables.lastOperationRecordId = @outputs.outRecordId
+                set @variables.lastOperationStatus = @outputs.outMessage
+            create_follow_up_task: @actions.create_follow_up_task
+                set @variables.lastOperationRecordId = @outputs.outRecordId
+                set @variables.lastOperationStatus = @outputs.outMessage
+            get_buyer_journey_summary: @actions.get_buyer_journey_summary
+            get_sales_rep_briefing: @actions.get_sales_rep_briefing
+            get_tasks: @actions.get_tasks
+            update_task: @actions.update_task
+                set @variables.lastOperationRecordId = @outputs.outRecordId
+                set @variables.lastOperationStatus = @outputs.outMessage
+            go_to_buyer_intelligence: @utils.transition to @subagent.buyer_intelligence
+                description: "Transition to Buyer Intelligence to resolve a buyer's name to a Salesforce Buyer_Profile__c ID."
+            go_to_lead_interest_management: @utils.transition to @subagent.lead_interest_management
+                description: "Transition to Lead & Interest Management to update property interest status after feedback."
+            go_to_visit_management: @utils.transition to @subagent.visit_management
+                description: "Transition to Visit Management for visit lookup or scheduling."

@@ -1,0 +1,98 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "inBedroomsRequired" : {
+      "title" : "In Bedrooms Required",
+      "description" : "Required bedrooms",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inBudgetMax" : {
+      "title" : "In Budget Max",
+      "description" : "Maximum budget",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inBudgetMin" : {
+      "title" : "In Budget Min",
+      "description" : "Minimum budget",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inBuyerName" : {
+      "title" : "In Buyer Name",
+      "description" : "Buyer full name",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inContactId" : {
+      "title" : "In Contact Id",
+      "description" : "Contact ID (provide Lead OR Contact, not both)",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inEmail" : {
+      "title" : "In Email",
+      "description" : "Buyer email",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inLeadId" : {
+      "title" : "In Lead Id",
+      "description" : "Lead ID (provide Lead OR Contact, not both)",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inPhone" : {
+      "title" : "In Phone",
+      "description" : "Buyer phone",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inPreferredAmenities" : {
+      "title" : "In Preferred Amenities",
+      "description" : "Semicolon-separated amenities",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inPreferredCity" : {
+      "title" : "In Preferred City",
+      "description" : "Preferred city",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inPreferredLocations" : {
+      "title" : "In Preferred Locations",
+      "description" : "Preferred locations",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inPropertyType" : {
+      "title" : "In Property Type",
+      "description" : "Preferred property type",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inPurchaseTimeline" : {
+      "title" : "In Purchase Timeline",
+      "description" : "Purchase timeline",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

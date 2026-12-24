@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Interest_Required_Lookups</fullName>
+    <active>true</active>
+    <description>Ensures Buyer Profile and Property are populated on Property Interest.</description>
+    <errorConditionFormula>ISBLANK(Buyer_Profile__c) || ISBLANK(Property__c)</errorConditionFormula>
+    <errorMessage>Buyer Profile and Property are required for Property Interest.</errorMessage>
+</ValidationRule>

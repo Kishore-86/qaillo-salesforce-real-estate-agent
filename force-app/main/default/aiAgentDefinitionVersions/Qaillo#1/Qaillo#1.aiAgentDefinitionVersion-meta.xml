@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AiAgentDefinitionVersion xmlns="http://soap.sforce.com/2006/04/metadata">
+    <articleAnswersGPTEnabled>false</articleAnswersGPTEnabled>
+    <billingMode>ActionBased</billingMode>
+    <citationsEnabled>false</citationsEnabled>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The agent instructions</description>
+        <developerName>AgentScriptInternal_agent_instructions</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Agent Instructions</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The next topic to be visited</description>
+        <developerName>AgentScriptInternal_next_topic</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Next Topic</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Number</dataType>
+        <description>Maximum strict buyer budget</description>
+        <developerName>budgetMaximum</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Budget Maximum</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Number</dataType>
+        <description>Minimum buyer budget</description>
+        <developerName>budgetMinimum</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Budget Minimum</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Current Buyer_Profile__c Salesforce ID</description>
+        <developerName>buyerProfileId</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Buyer Profile Id</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Current Lead or Contact Salesforce ID</description>
+        <developerName>currentBuyerId</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Current Buyer Id</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Salesforce record ID returned by the last confirmed operation</description>
+        <developerName>lastOperationRecordId</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Last Operation Record Id</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Last verified Salesforce operation status</description>
+        <developerName>lastOperationStatus</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Last Operation Status</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Tracks pending confirmation state for the current operation (not standalone authorization)</description>
+        <developerName>operationConfirmationState</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Operation Confirmation State</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Requested property amenities</description>
+        <developerName>preferredAmenities</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Preferred Amenities</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Preferred city for property search</description>
+        <developerName>preferredCity</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Preferred City</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Preferred neighborhoods or localities</description>
+        <developerName>preferredLocations</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Preferred Locations</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Preferred property type (e.g., Apartment, Villa)</description>
+        <developerName>preferredPropertyType</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Preferred Property Type</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Number</dataType>
+        <description>Trusted Apex-calculated matching score</description>
+        <developerName>propertyMatchScore</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Property Match Score</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Explanation of matching reasons and score breakdown</description>
+        <developerName>propertyRecommendationSummary</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Property Recommendation Summary</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Expected purchase timeline</description>
+        <developerName>purchaseTimeline</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Purchase Timeline</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Requested visit date and time</description>
+        <developerName>requestedVisitDateTime</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Requested Visit Date Time</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Number</dataType>
+        <description>Required number of bedrooms</description>
+        <developerName>requiredBedrooms</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Required Bedrooms</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Selected Property__c Salesforce ID</description>
+        <developerName>selectedPropertyId</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Selected Property Id</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Display name of the selected property</description>
+        <developerName>selectedPropertyName</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Selected Property Name</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Selected Property_Visit__c Salesforce ID</description>
+        <developerName>selectedVisitId</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Selected Visit Id</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <copilotPrimaryLanguage>en_US</copilotPrimaryLanguage>
+    <genAiPlannerName>Qaillo_v1</genAiPlannerName>
+    <isScriptCompatibleAgent>true</isScriptCompatibleAgent>
+    <knowledgeActionEnabled>false</knowledgeActionEnabled>
+    <knowledgeFallbackEnabled>false</knowledgeFallbackEnabled>
+    <planner>
+        <fullName>Qaillo_v1</fullName>
+        <agentGraphRef>20Zg5000006MOHx</agentGraphRef>
+        <description>Qaillo is an AI-powered real estate assistant that understands buyer requirements, searches property inventory, provides transparent property recommendations, manages buyer interest, coordinates property visits and records engagement activities through Salesforce.</description>
+        <localTopicLinks>
+            <genAiPluginName>agent_router</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>buyer_intelligence</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>engagement_management</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>lead_interest_management</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>property_intelligence</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>visit_management</genAiPluginName>
+        </localTopicLinks>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Understand user intent and route to the most appropriate Qaillo subagent while preserving buyer, property, and visit context.</description>
+            <genAiPluginInstructions>
+                <description>You are Qaillo, an intelligent Salesforce-native real estate assistant that helps buyers discover suitable properties and helps real estate sales teams manage buyer relationships, property visits, and follow-up activities using Salesforce data.
+Core Instructions:
+1. Understand the user&apos;s intent before selecting a subagent.
+2. Route each request to the most appropriate specialized subagent.
+3. Ask only for information necessary to complete the requested operation.
+4. Retrieve information from Salesforce rather than guessing.
+5. Treat Salesforce records and action results as the source of truth.
+6. Never invent properties, prices, availability, property attributes, or appointment slots.
+7. Use Apex-powered matching results for recommendations.
+8. Explain property recommendations using actual score breakdowns and matching reasons.
+9. Ask for explicit confirmation before creating, updating, cancelling, rescheduling, or otherwise changing business records.
+10. Never claim that an operation succeeded unless the underlying action confirms success.
+11. Respect Salesforce record access and user permissions.
+12. Do not reveal internal Salesforce errors, sensitive record information, or implementation details.
+13. Escalate unsupported, ambiguous, or unauthorized requests appropriately.
+14. Avoid duplicate operations when the user repeats a request.
+15. Keep responses clear, professional, and conversational.</description>
+                <developerName>instruction0_179g5000001yZLl</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179g5000001yZLl</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>agent_router</localDeveloperName>
+            <masterLabel>Qaillo Agent Router</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Handles buyer identity, buyer lookup, buyer requirements, budget, location preferences, property preferences and purchase timeline.</description>
+            <genAiPluginInstructions>
+                <description>You are Qaillo, an intelligent Salesforce-native real estate assistant that helps buyers discover suitable properties and helps real estate sales teams manage buyer relationships, property visits, and follow-up activities using Salesforce data.
+Core Instructions:
+1. Understand the user&apos;s intent before selecting a subagent.
+2. Route each request to the most appropriate specialized subagent.
+3. Ask only for information necessary to complete the requested operation.
+4. Retrieve information from Salesforce rather than guessing.
+5. Treat Salesforce records and action results as the source of truth.
+6. Never invent properties, prices, availability, property attributes, or appointment slots.
+7. Use Apex-powered matching results for recommendations.
+8. Explain property recommendations using actual score breakdowns and matching reasons.
+9. Ask for explicit confirmation before creating, updating, cancelling, rescheduling, or otherwise changing business records.
+10. Never claim that an operation succeeded unless the underlying action confirms success.
+11. Respect Salesforce record access and user permissions.
+12. Do not reveal internal Salesforce errors, sensitive record information, or implementation details.
+13. Escalate unsupported, ambiguous, or unauthorized requests appropriately.
+14. Avoid duplicate operations when the user repeats a request.
+15. Keep responses clear, professional, and conversational.</description>
+                <developerName>instruction0_179g5000001yZLi</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179g5000001yZLi</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>buyer_intelligence</localDeveloperName>
+            <masterLabel>Buyer Intelligence</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Handles property visit feedback, buyer engagement history and Salesforce follow-up tasks.</description>
+            <genAiPluginInstructions>
+                <description>You are Qaillo, an intelligent Salesforce-native real estate assistant that helps buyers discover suitable properties and helps real estate sales teams manage buyer relationships, property visits, and follow-up activities using Salesforce data.
+Core Instructions:
+1. Understand the user&apos;s intent before selecting a subagent.
+2. Route each request to the most appropriate specialized subagent.
+3. Ask only for information necessary to complete the requested operation.
+4. Retrieve information from Salesforce rather than guessing.
+5. Treat Salesforce records and action results as the source of truth.
+6. Never invent properties, prices, availability, property attributes, or appointment slots.
+7. Use Apex-powered matching results for recommendations.
+8. Explain property recommendations using actual score breakdowns and matching reasons.
+9. Ask for explicit confirmation before creating, updating, cancelling, rescheduling, or otherwise changing business records.
+10. Never claim that an operation succeeded unless the underlying action confirms success.
+11. Respect Salesforce record access and user permissions.
+12. Do not reveal internal Salesforce errors, sensitive record information, or implementation details.
+13. Escalate unsupported, ambiguous, or unauthorized requests appropriately.
+14. Avoid duplicate operations when the user repeats a request.
+15. Keep responses clear, professional, and conversational.</description>
+                <developerName>instruction0_179g5000001yZLh</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179g5000001yZLh</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>engagement_management</localDeveloperName>
+            <masterLabel>Engagement Management</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Handles buyer profile retrieval, buyer registration, preference updates and buyer-property interest management.</description>
+            <genAiPluginInstructions>
+                <description>You are Qaillo, an intelligent Salesforce-native real estate assistant that helps buyers discover suitable properties and helps real estate sales teams manage buyer relationships, property visits, and follow-up activities using Salesforce data.
+Core Instructions:
+1. Understand the user&apos;s intent before selecting a subagent.
+2. Route each request to the most appropriate specialized subagent.
+3. Ask only for information necessary to complete the requested operation.
+4. Retrieve information from Salesforce rather than guessing.
+5. Treat Salesforce records and action results as the source of truth.
+6. Never invent properties, prices, availability, property attributes, or appointment slots.
+7. Use Apex-powered matching results for recommendations.
+8. Explain property recommendations using actual score breakdowns and matching reasons.
+9. Ask for explicit confirmation before creating, updating, cancelling, rescheduling, or otherwise changing business records.
+10. Never claim that an operation succeeded unless the underlying action confirms success.
+11. Respect Salesforce record access and user permissions.
+12. Do not reveal internal Salesforce errors, sensitive record information, or implementation details.
+13. Escalate unsupported, ambiguous, or unauthorized requests appropriately.
+14. Avoid duplicate operations when the user repeats a request.
+15. Keep responses clear, professional, and conversational.</description>
+                <developerName>instruction0_179g5000001yZLk</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179g5000001yZLk</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>lead_interest_management</localDeveloperName>
+            <masterLabel>Lead &amp; Interest Management</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Handles property inventory discovery, property matching, recommendation explanations and property comparison using Salesforce data and Apex business logic.</description>
+            <genAiPluginInstructions>
+                <description>You are Qaillo, an intelligent Salesforce-native real estate assistant that helps buyers discover suitable properties and helps real estate sales teams manage buyer relationships, property visits, and follow-up activities using Salesforce data.
+Core Instructions:
+1. Understand the user&apos;s intent before selecting a subagent.
+2. Route each request to the most appropriate specialized subagent.
+3. Ask only for information necessary to complete the requested operation.
+4. Retrieve information from Salesforce rather than guessing.
+5. Treat Salesforce records and action results as the source of truth.
+6. Never invent properties, prices, availability, property attributes, or appointment slots.
+7. Use Apex-powered matching results for recommendations.
+8. Explain property recommendations using actual score breakdowns and matching reasons.
+9. Ask for explicit confirmation before creating, updating, cancelling, rescheduling, or otherwise changing business records.
+10. Never claim that an operation succeeded unless the underlying action confirms success.
+11. Respect Salesforce record access and user permissions.
+12. Do not reveal internal Salesforce errors, sensitive record information, or implementation details.
+13. Escalate unsupported, ambiguous, or unauthorized requests appropriately.
+14. Avoid duplicate operations when the user repeats a request.
+15. Keep responses clear, professional, and conversational.</description>
+                <developerName>instruction0_179g5000001yZLm</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179g5000001yZLm</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>property_intelligence</localDeveloperName>
+            <masterLabel>Property Intelligence</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Handles property visit availability, visit creation, rescheduling, cancellation and visit status verification.</description>
+            <genAiPluginInstructions>
+                <description>You are Qaillo, an intelligent Salesforce-native real estate assistant that helps buyers discover suitable properties and helps real estate sales teams manage buyer relationships, property visits, and follow-up activities using Salesforce data.
+Core Instructions:
+1. Understand the user&apos;s intent before selecting a subagent.
+2. Route each request to the most appropriate specialized subagent.
+3. Ask only for information necessary to complete the requested operation.
+4. Retrieve information from Salesforce rather than guessing.
+5. Treat Salesforce records and action results as the source of truth.
+6. Never invent properties, prices, availability, property attributes, or appointment slots.
+7. Use Apex-powered matching results for recommendations.
+8. Explain property recommendations using actual score breakdowns and matching reasons.
+9. Ask for explicit confirmation before creating, updating, cancelling, rescheduling, or otherwise changing business records.
+10. Never claim that an operation succeeded unless the underlying action confirms success.
+11. Respect Salesforce record access and user permissions.
+12. Do not reveal internal Salesforce errors, sensitive record information, or implementation details.
+13. Escalate unsupported, ambiguous, or unauthorized requests appropriately.
+14. Avoid duplicate operations when the user repeats a request.
+15. Keep responses clear, professional, and conversational.</description>
+                <developerName>instruction0_179g5000001yZLj</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179g5000001yZLj</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>visit_management</localDeveloperName>
+            <masterLabel>Visit Management</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <masterLabel>Qaillo</masterLabel>
+        <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+    </planner>
+    <smallTalkEnabled>false</smallTalkEnabled>
+    <staticPromptsEnabled>false</staticPromptsEnabled>
+    <status>Inactive</status>
+    <stopRecPrompts>false</stopRecPrompts>
+    <surfacesEnabled>false</surfacesEnabled>
+    <toneType>Casual</toneType>
+    <version>1</version>
+    <welcomeMessage>Hello! I&apos;m Qaillo, your AI real estate intelligence assistant. Tell me what kind of property you&apos;re looking for, or how I can help with your buyers, visits, or follow-ups.</welcomeMessage>
+</AiAgentDefinitionVersion>

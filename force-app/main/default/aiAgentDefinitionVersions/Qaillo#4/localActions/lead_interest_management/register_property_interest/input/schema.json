@@ -1,0 +1,35 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "inBuyerProfileId" : {
+      "title" : "In Buyer Profile Id",
+      "description" : "Buyer_Profile__c ID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inInterestStatus" : {
+      "title" : "In Interest Status",
+      "description" : "Interest status (Interested, Shortlisted, Visit Requested, Offer Stage)",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inMatchScore" : {
+      "title" : "In Match Score",
+      "description" : "Trusted Apex match score (0-100)",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inPropertyId" : {
+      "title" : "In Property Id",
+      "description" : "Property__c ID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

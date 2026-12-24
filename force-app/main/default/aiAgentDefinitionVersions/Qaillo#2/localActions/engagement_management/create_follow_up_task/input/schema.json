@@ -1,0 +1,63 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "inAssignedUserId" : {
+      "title" : "In Assigned User Id",
+      "description" : "Assigned User ID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inDescription" : {
+      "title" : "In Description",
+      "description" : "Task comments/description",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inDueDate" : {
+      "title" : "In Due Date",
+      "description" : "Task due date",
+      "lightning:type" : "lightning__dateType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inPriority" : {
+      "title" : "In Priority",
+      "description" : "Optional Task priority",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inStatus" : {
+      "title" : "In Status",
+      "description" : "Optional Task status",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inSubject" : {
+      "title" : "In Subject",
+      "description" : "Task subject",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inWhatId" : {
+      "title" : "In What Id",
+      "description" : "Optional related record ID (omit when WhoId is a Lead)",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inWhoId" : {
+      "title" : "In Who Id",
+      "description" : "Optional Lead or Contact ID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

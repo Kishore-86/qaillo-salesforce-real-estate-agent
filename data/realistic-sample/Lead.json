@@ -1,0 +1,49 @@
+{
+  "records": [
+    {
+      "attributes": { "type": "Lead", "referenceId": "LEAD001" },
+      "FirstName": "Arjun",
+      "LastName": "Kumar",
+      "Company": "Individual Buyer",
+      "Email": "arjun.kumar@example.com",
+      "Phone": "+91-9840120001",
+      "Status": "Working - Contacted"
+    },
+    {
+      "attributes": { "type": "Lead", "referenceId": "LEAD002" },
+      "FirstName": "Priya",
+      "LastName": "Raman",
+      "Company": "Individual Buyer",
+      "Email": "priya.raman@example.com",
+      "Phone": "+91-9840120002",
+      "Status": "Working - Contacted"
+    },
+    {
+      "attributes": { "type": "Lead", "referenceId": "LEAD003" },
+      "FirstName": "Karthik",
+      "LastName": "Raj",
+      "Company": "Individual Buyer",
+      "Email": "karthik.raj@example.com",
+      "Phone": "+91-9840120003",
+      "Status": "Working - Contacted"
+    },
+    {
+      "attributes": { "type": "Lead", "referenceId": "LEAD004" },
+      "FirstName": "Divya",
+      "LastName": "Srinivasan",
+      "Company": "Individual Buyer",
+      "Email": "divya.srinivasan@example.com",
+      "Phone": "+91-9840120004",
+      "Status": "Working - Contacted"
+    },
+    {
+      "attributes": { "type": "Lead", "referenceId": "LEAD005" },
+      "FirstName": "Naveen",
+      "LastName": "Kumar",
+      "Company": "Individual Buyer",
+      "Email": "naveen.kumar@example.com",
+      "Phone": "+91-9840120005",
+      "Status": "Open - Not Contacted"
+    }
+  ]
+}

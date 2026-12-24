@@ -1,0 +1,35 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "inAssignedRepId" : {
+      "title" : "In Assigned Rep Id",
+      "description" : "Optional updated representative ID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inNewVisitDateTime" : {
+      "title" : "In New Visit Date Time",
+      "description" : "New confirmed visit date and time",
+      "lightning:type" : "lightning__dateTimeStringType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inNotes" : {
+      "title" : "In Notes",
+      "description" : "Optional updated notes",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inVisitId" : {
+      "title" : "In Visit Id",
+      "description" : "Existing Property_Visit__c ID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

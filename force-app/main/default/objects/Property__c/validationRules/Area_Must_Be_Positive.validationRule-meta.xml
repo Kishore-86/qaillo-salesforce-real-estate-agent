@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Area_Must_Be_Positive</fullName>
+    <active>true</active>
+    <description>Ensures property area is greater than zero when specified.</description>
+    <errorConditionFormula>NOT(ISBLANK(Area_SqFt__c)) &amp;&amp; Area_SqFt__c &lt;= 0</errorConditionFormula>
+    <errorDisplayField>Area_SqFt__c</errorDisplayField>
+    <errorMessage>Area (Sq Ft) must be greater than zero.</errorMessage>
+</ValidationRule>

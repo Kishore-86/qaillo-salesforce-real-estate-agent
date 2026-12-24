@@ -1,0 +1,36 @@
+{
+  "records": [
+    {
+      "attributes": { "type": "Property_Visit__c", "referenceId": "VISIT001" },
+      "Buyer_Profile__c": "@BUYER001",
+      "Property__c": "@PROP001",
+      "Visit_DateTime__c": "2027-01-05T10:00:00.000+0530",
+      "Visit_Status__c": "Scheduled",
+      "Notes__c": "Scheduled morning visit for Arjun Kumar at Green Haven Residency."
+    },
+    {
+      "attributes": { "type": "Property_Visit__c", "referenceId": "VISIT002" },
+      "Buyer_Profile__c": "@BUYER002",
+      "Property__c": "@PROP005",
+      "Visit_DateTime__c": "2027-01-07T11:30:00.000+0530",
+      "Visit_Status__c": "Scheduled",
+      "Notes__c": "Scheduled visit for Priya Raman at Royal Crest Towers."
+    },
+    {
+      "attributes": { "type": "Property_Visit__c", "referenceId": "VISIT003" },
+      "Buyer_Profile__c": "@BUYER003",
+      "Property__c": "@PROP002",
+      "Visit_DateTime__c": "2026-12-23T09:00:00.000+0530",
+      "Visit_Status__c": "Completed",
+      "Notes__c": "Completed visit for Karthik Raj at Ocean Pearl Homes (target historical date 2026-12-18 adjusted to satisfy Visit_DateTime_Valid_On_Create)."
+    },
+    {
+      "attributes": { "type": "Property_Visit__c", "referenceId": "VISIT004" },
+      "Buyer_Profile__c": "@BUYER004",
+      "Property__c": "@PROP003",
+      "Visit_DateTime__c": "2027-01-10T15:00:00.000+0530",
+      "Visit_Status__c": "Scheduled",
+      "Notes__c": "Scheduled afternoon villa tour for Divya Srinivasan at Sunrise Garden Villas."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "inAssignedRepId" : {
+      "title" : "In Assigned Rep Id",
+      "description" : "Optional sales representative User ID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inBuyerProfileId" : {
+      "title" : "In Buyer Profile Id",
+      "description" : "Buyer_Profile__c ID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inNotes" : {
+      "title" : "In Notes",
+      "description" : "Optional visit notes",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inPropertyId" : {
+      "title" : "In Property Id",
+      "description" : "Property__c ID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inVisitDateTime" : {
+      "title" : "In Visit Date Time",
+      "description" : "Confirmed visit date and time",
+      "lightning:type" : "lightning__dateTimeStringType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

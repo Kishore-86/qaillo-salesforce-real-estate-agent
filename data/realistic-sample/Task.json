@@ -1,0 +1,31 @@
+{
+  "records": [
+    {
+      "attributes": { "type": "Task", "referenceId": "TASK001" },
+      "Subject": "Follow up with Arjun Kumar on Green Haven Residency",
+      "WhoId": "@LEAD001",
+      "ActivityDate": "2026-12-22",
+      "Status": "Not Started",
+      "Priority": "High",
+      "Description": "Confirm visit checklist and share OMR school proximity details."
+    },
+    {
+      "attributes": { "type": "Task", "referenceId": "TASK002" },
+      "Subject": "Follow up with Priya Raman on Royal Crest Towers pricing",
+      "WhoId": "@LEAD002",
+      "ActivityDate": "2026-12-24",
+      "Status": "Not Started",
+      "Priority": "Normal",
+      "Description": "Discuss budget flexibility or alternative 3BHK options in Velachery."
+    },
+    {
+      "attributes": { "type": "Task", "referenceId": "TASK003" },
+      "Subject": "Confirm Sunrise Garden Villas tour with Divya Srinivasan",
+      "WhoId": "@LEAD004",
+      "ActivityDate": "2026-12-26",
+      "Status": "Not Started",
+      "Priority": "High",
+      "Description": "Send Medavakkam villa brochure ahead of the 2027-01-10 visit."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Qaillo_Agent_Read_Property_Interests</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Grants Qaillo Agentforce execution user read-only access to Property_Interest__c records.</description>
+        <label>Qaillo Agent Read Property Interests</label>
+        <sharedTo>
+            <group>Qaillo_Agent_Readers</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Interest_Status__c</field>
+            <operation>notEqual</operation>
+            <value></value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

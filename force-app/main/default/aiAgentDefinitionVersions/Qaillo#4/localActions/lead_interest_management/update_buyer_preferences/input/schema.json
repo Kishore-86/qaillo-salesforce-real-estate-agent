@@ -1,0 +1,70 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "inBedroomsRequired" : {
+      "title" : "In Bedrooms Required",
+      "description" : "Updated bedrooms required",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inBudgetMax" : {
+      "title" : "In Budget Max",
+      "description" : "Updated maximum budget",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inBudgetMin" : {
+      "title" : "In Budget Min",
+      "description" : "Updated minimum budget",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inBuyerProfileId" : {
+      "title" : "In Buyer Profile Id",
+      "description" : "Existing Buyer_Profile__c ID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inPreferredAmenities" : {
+      "title" : "In Preferred Amenities",
+      "description" : "Updated semicolon-separated amenities",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inPreferredCity" : {
+      "title" : "In Preferred City",
+      "description" : "Updated preferred city",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inPreferredLocations" : {
+      "title" : "In Preferred Locations",
+      "description" : "Updated preferred locations",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inPropertyType" : {
+      "title" : "In Property Type",
+      "description" : "Updated property type",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inPurchaseTimeline" : {
+      "title" : "In Purchase Timeline",
+      "description" : "Updated purchase timeline",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

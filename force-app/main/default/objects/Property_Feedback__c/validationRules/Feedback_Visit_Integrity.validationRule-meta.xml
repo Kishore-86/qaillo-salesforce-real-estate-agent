@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Feedback_Visit_Integrity</fullName>
+    <active>true</active>
+    <description>Ensures feedback references a visit belonging to the same Buyer Profile and Property.</description>
+    <errorConditionFormula>NOT(ISBLANK(Property_Visit__c)) &amp;&amp; (Property_Visit__r.Buyer_Profile__c &lt;&gt; Buyer_Profile__c || Property_Visit__r.Property__c &lt;&gt; Property__c)</errorConditionFormula>
+    <errorDisplayField>Property_Visit__c</errorDisplayField>
+    <errorMessage>The selected Property Visit must belong to the same Buyer Profile and Property.</errorMessage>
+</ValidationRule>

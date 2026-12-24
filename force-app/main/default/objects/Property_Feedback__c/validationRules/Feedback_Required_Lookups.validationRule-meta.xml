@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Feedback_Required_Lookups</fullName>
+    <active>true</active>
+    <description>Ensures Buyer Profile, Property, and Property Visit are populated on feedback.</description>
+    <errorConditionFormula>ISBLANK(Buyer_Profile__c) || ISBLANK(Property__c) || ISBLANK(Property_Visit__c)</errorConditionFormula>
+    <errorMessage>Buyer Profile, Property, and Property Visit are required for Property Feedback.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,56 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "inBuyerProfileId" : {
+      "title" : "In Buyer Profile Id",
+      "description" : "Buyer_Profile__c ID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inComments" : {
+      "title" : "In Comments",
+      "description" : "Buyer-provided feedback comments",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inInterestLevel" : {
+      "title" : "In Interest Level",
+      "description" : "Interest level (High, Medium, Low, Not Interested)",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inNextAction" : {
+      "title" : "In Next Action",
+      "description" : "Agreed next action",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inPropertyId" : {
+      "title" : "In Property Id",
+      "description" : "Property__c ID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inRating" : {
+      "title" : "In Rating",
+      "description" : "Buyer rating (1 to 5)",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "inVisitId" : {
+      "title" : "In Visit Id",
+      "description" : "Property_Visit__c ID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

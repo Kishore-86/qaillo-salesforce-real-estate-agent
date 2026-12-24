@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Budget_Values_Valid</fullName>
+    <active>true</active>
+    <description>Ensures minimum budget is non-negative and maximum budget is positive when populated.</description>
+    <errorConditionFormula>(NOT(ISBLANK(Budget_Min__c)) &amp;&amp; Budget_Min__c &lt; 0) || (NOT(ISBLANK(Budget_Max__c)) &amp;&amp; Budget_Max__c &lt;= 0)</errorConditionFormula>
+    <errorDisplayField>Budget_Max__c</errorDisplayField>
+    <errorMessage>Budget values must be valid (Minimum &gt;= 0, Maximum &gt; 0).</errorMessage>
+</ValidationRule>

@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "attributes": { "type": "Property_Interest__c", "referenceId": "INT001" },
+      "Buyer_Profile__c": "@BUYER001",
+      "Property__c": "@PROP001",
+      "Match_Score__c": 95,
+      "Interest_Status__c": "Interested",
+      "Last_Interaction_Date__c": "2026-12-22T10:00:00.000+0000"
+    },
+    {
+      "attributes": { "type": "Property_Interest__c", "referenceId": "INT002" },
+      "Buyer_Profile__c": "@BUYER002",
+      "Property__c": "@PROP005",
+      "Match_Score__c": 92,
+      "Interest_Status__c": "Shortlisted",
+      "Last_Interaction_Date__c": "2026-12-22T10:15:00.000+0000"
+    },
+    {
+      "attributes": { "type": "Property_Interest__c", "referenceId": "INT003" },
+      "Buyer_Profile__c": "@BUYER003",
+      "Property__c": "@PROP002",
+      "Match_Score__c": 94,
+      "Interest_Status__c": "Interested",
+      "Last_Interaction_Date__c": "2026-12-22T10:30:00.000+0000"
+    },
+    {
+      "attributes": { "type": "Property_Interest__c", "referenceId": "INT004" },
+      "Buyer_Profile__c": "@BUYER004",
+      "Property__c": "@PROP003",
+      "Match_Score__c": 96,
+      "Interest_Status__c": "Visit Requested",
+      "Last_Interaction_Date__c": "2026-12-22T10:45:00.000+0000"
+    },
+    {
+      "attributes": { "type": "Property_Interest__c", "referenceId": "INT005" },
+      "Buyer_Profile__c": "@BUYER005",
+      "Property__c": "@PROP007",
+      "Match_Score__c": 91,
+      "Interest_Status__c": "Interested",
+      "Last_Interaction_Date__c": "2026-12-22T11:00:00.000+0000"
+    }
+  ]
+}

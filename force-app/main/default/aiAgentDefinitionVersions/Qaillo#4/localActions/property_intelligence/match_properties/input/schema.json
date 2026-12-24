@@ -1,0 +1,63 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "bedroomsRequired" : {
+      "title" : "Bedrooms Required",
+      "description" : "Minimum bedrooms required",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "budgetMax" : {
+      "title" : "Budget Max",
+      "description" : "Strict maximum budget",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "budgetMin" : {
+      "title" : "Budget Min",
+      "description" : "Minimum budget",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "buyerProfileId" : {
+      "title" : "Buyer Profile Id",
+      "description" : "Optional Buyer_Profile__c ID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "preferredAmenities" : {
+      "title" : "Preferred Amenities",
+      "description" : "Semicolon-separated amenities",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "preferredCity" : {
+      "title" : "Preferred City",
+      "description" : "Preferred city",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "preferredLocations" : {
+      "title" : "Preferred Locations",
+      "description" : "Comma-separated preferred localities",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "propertyType" : {
+      "title" : "Property Type",
+      "description" : "Preferred property type",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

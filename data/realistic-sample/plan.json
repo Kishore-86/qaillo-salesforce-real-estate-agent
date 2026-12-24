@@ -1,0 +1,44 @@
+[
+  {
+    "sobject": "Property__c",
+    "saveRefs": true,
+    "resolveRefs": false,
+    "files": ["Property__c.json"]
+  },
+  {
+    "sobject": "Lead",
+    "saveRefs": true,
+    "resolveRefs": false,
+    "files": ["Lead.json"]
+  },
+  {
+    "sobject": "Buyer_Profile__c",
+    "saveRefs": true,
+    "resolveRefs": true,
+    "files": ["Buyer_Profile__c.json"]
+  },
+  {
+    "sobject": "Property_Interest__c",
+    "saveRefs": false,
+    "resolveRefs": true,
+    "files": ["Property_Interest__c.json"]
+  },
+  {
+    "sobject": "Property_Visit__c",
+    "saveRefs": true,
+    "resolveRefs": true,
+    "files": ["Property_Visit__c.json"]
+  },
+  {
+    "sobject": "Property_Feedback__c",
+    "saveRefs": false,
+    "resolveRefs": true,
+    "files": ["Property_Feedback__c.json"]
+  },
+  {
+    "sobject": "Task",
+    "saveRefs": false,
+    "resolveRefs": true,
+    "files": ["Task.json"]
+  }
+]

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AiAgentDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <agentDSLEnabled>true</agentDSLEnabled>
+    <agentDescription>Qaillo is an AI-powered real estate assistant that understands buyer requirements, searches property inventory, provides transparent property recommendations, manages buyer interest, coordinates property visits and records engagement activities through Salesforce.</agentDescription>
+    <agentType>EinsteinServiceAgent</agentType>
+    <botUser>case_support_agent@00dg5000001dayg1611846316.ext</botUser>
+    <logPrivateConversationData>false</logPrivateConversationData>
+    <richContentEnabled>true</richContentEnabled>
+    <type>ExternalCopilot</type>
+</AiAgentDefinition>

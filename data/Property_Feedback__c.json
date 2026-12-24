@@ -1,0 +1,34 @@
+{
+  "records": [
+    {
+      "attributes": { "type": "Property_Feedback__c", "referenceId": "FeedbackRef1" },
+      "Buyer_Profile__c": "@BuyerProfileRef1",
+      "Property__c": "@PropertyRef2",
+      "Property_Visit__c": "@VisitRef1",
+      "Rating__c": 5,
+      "Comments__c": "Great natural light and two schools within 500 meters.",
+      "Interest_Level__c": "High",
+      "Next_Action__c": "Share floor plan and parking allocation details"
+    },
+    {
+      "attributes": { "type": "Property_Feedback__c", "referenceId": "FeedbackRef2" },
+      "Buyer_Profile__c": "@BuyerProfileRef2",
+      "Property__c": "@PropertyRef6",
+      "Property_Visit__c": "@VisitRef2",
+      "Rating__c": 4,
+      "Comments__c": "Excellent metro connectivity; would like to review HOA fees.",
+      "Interest_Level__c": "High",
+      "Next_Action__c": "Send maintenance cost breakdown"
+    },
+    {
+      "attributes": { "type": "Property_Feedback__c", "referenceId": "FeedbackRef3" },
+      "Buyer_Profile__c": "@BuyerProfileRef5",
+      "Property__c": "@PropertyRef7",
+      "Property_Visit__c": "@VisitRef3",
+      "Rating__c": 4,
+      "Comments__c": "Good amenities and gym, checking commute options.",
+      "Interest_Level__c": "Medium",
+      "Next_Action__c": "Compare with Porur Green Meadows 2BHK"
+    }
+  ]
+}

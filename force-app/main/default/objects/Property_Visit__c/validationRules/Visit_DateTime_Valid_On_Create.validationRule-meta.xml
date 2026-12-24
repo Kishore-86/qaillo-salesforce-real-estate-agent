@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Visit_DateTime_Valid_On_Create</fullName>
+    <active>true</active>
+    <description>Prevents scheduling a new property visit in the past.</description>
+    <errorConditionFormula>ISNEW() &amp;&amp; Visit_DateTime__c &lt; NOW()</errorConditionFormula>
+    <errorDisplayField>Visit_DateTime__c</errorDisplayField>
+    <errorMessage>Visit Date and Time must be in the future when scheduling a new visit.</errorMessage>
+</ValidationRule>

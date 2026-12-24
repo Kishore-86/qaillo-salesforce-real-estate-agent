@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Price_Must_Be_Positive</fullName>
+    <active>true</active>
+    <description>Ensures property listing price is populated and greater than zero.</description>
+    <errorConditionFormula>ISBLANK(Price__c) || Price__c &lt;= 0</errorConditionFormula>
+    <errorDisplayField>Price__c</errorDisplayField>
+    <errorMessage>Property price must be greater than zero.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bedrooms_Non_Negative</fullName>
+    <active>true</active>
+    <description>Ensures bedrooms count is not negative.</description>
+    <errorConditionFormula>NOT(ISBLANK(Bedrooms__c)) &amp;&amp; Bedrooms__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Bedrooms__c</errorDisplayField>
+    <errorMessage>Bedrooms cannot be negative.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,28 @@
+{
+  "records": [
+    {
+      "attributes": { "type": "Property_Visit__c", "referenceId": "VisitRef1" },
+      "Buyer_Profile__c": "@BuyerProfileRef1",
+      "Property__c": "@PropertyRef2",
+      "Visit_DateTime__c": "2026-12-28T05:30:00.000Z",
+      "Visit_Status__c": "Scheduled",
+      "Notes__c": "Buyer wants to check proximity to nearby schools."
+    },
+    {
+      "attributes": { "type": "Property_Visit__c", "referenceId": "VisitRef2" },
+      "Buyer_Profile__c": "@BuyerProfileRef2",
+      "Property__c": "@PropertyRef6",
+      "Visit_DateTime__c": "2026-12-29T06:00:00.000Z",
+      "Visit_Status__c": "Scheduled",
+      "Notes__c": "3BHK family walkthrough near Anna Nagar Tower Metro."
+    },
+    {
+      "attributes": { "type": "Property_Visit__c", "referenceId": "VisitRef3" },
+      "Buyer_Profile__c": "@BuyerProfileRef5",
+      "Property__c": "@PropertyRef7",
+      "Visit_DateTime__c": "2026-12-30T10:30:00.000Z",
+      "Visit_Status__c": "Scheduled",
+      "Notes__c": "Touring clubhouse and 2BHK model unit."
+    }
+  ]
+}

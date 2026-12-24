@@ -1,0 +1,68 @@
+flowchart TB
+    User["Buyer / Sales Representative"]
+
+    subgraph UI["Presentation & Conversation Layer"]
+        AF["Agentforce (Qaillo AiAuthoringBundle)"]
+        LWC["LWC Workspace (7 Components + Qaillo_Workspace)"]
+    end
+
+    subgraph Agent["Qaillo Agent Orchestration (Inactive/Draft in qaillo-dev)"]
+        Router["start_agent: agent_router"]
+        SA1["Subagent: buyer_intelligence"]
+        SA2["Subagent: property_intelligence"]
+        SA3["Subagent: lead_interest_management"]
+        SA4["Subagent: visit_management"]
+        SA5["Subagent: engagement_management"]
+    end
+
+    subgraph Actions["Agentforce Actions (18 Wired Actions)"]
+        ApexAct["9 Invocable Apex Actions"]
+        FlowAct["9 Autolaunched Flow Actions"]
+    end
+
+    subgraph Logic["Business Logic & Automation Layer (with sharing + CRUD/FLS)"]
+        Ctrl["Apex UI Controllers\n(QailloWorkspaceController,\nPropertyRecommendationController)"]
+        Svc["Apex Services\n(PropertySearchService, PropertyScoringService,\nPropertyMatchingService, PropertyComparisonService,\nBuyerProfileService, PropertyVisitService)"]
+        Flows["9 Qaillo_* Autolaunched Flows\n(CreateBuyerProfile, UpdateBuyerProfile,\nRegisterPropertyInterest, UpdatePropertyInterest,\nSchedulePropertyVisit, ReschedulePropertyVisit,\nCancelPropertyVisit, RecordPropertyFeedback,\nCreateFollowUpTask)"]
+    end
+
+    subgraph Data["Salesforce Data & Security Boundary"]
+        CMT["Qaillo_Scoring_Weight__mdt (5 Weights)"]
+        Obj["Custom Objects: Property__c, Buyer_Profile__c,\nProperty_Visit__c, Property_Feedback__c, Property_Interest__c"]
+        Std["Standard Objects: Lead, Contact, Account, Task"]
+        Sec["Security: Qaillo_Administrator, Qaillo_Sales_Representative,\nQaillo_Agent_User + WITH USER_MODE + stripInaccessible"]
+    end
+
+    User --> AF
+    User --> LWC
+
+    AF --> Router
+    Router --> SA1
+    Router --> SA2
+    Router --> SA3
+    Router --> SA4
+    Router --> SA5
+
+    SA1 --> ApexAct
+    SA2 --> ApexAct
+    SA3 --> ApexAct
+    SA3 --> FlowAct
+    SA4 --> ApexAct
+    SA4 --> FlowAct
+    SA5 --> ApexAct
+    SA5 --> FlowAct
+
+    LWC --> Ctrl
+    Ctrl --> Svc
+    ApexAct --> Svc
+    FlowAct --> Flows
+    Flows --> Svc
+
+    Svc --> CMT
+    Svc --> Obj
+    Svc --> Std
+    Flows --> Obj
+    Flows --> Std
+    Sec -.-> Ctrl
+    Sec -.-> Svc
+    Sec -.-> Flows
